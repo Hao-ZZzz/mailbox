@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a08">
+<title>每日一句话 ♡</title>
+<meta property="og:title" content="每日一句话 ♡">
+<meta property="og:description" content="每天给你一句话，存着，慢慢看。">
+<meta name="format-detection" content="telephone=no">
+<style>
+  * { margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: #0d0a08;
+    color: #d9c9b0;
+    font-family: "Songti SC", "STSong", "SimSun", "PingFang SC", "Microsoft YaHei", serif;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---------- 背景：夜里的台灯光 ---------- */
+  .bg {
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    z-index: 0;
+    background:
+      radial-gradient(64% 42% at 50% 8%, rgba(255, 196, 130, .13) 0%, rgba(255, 160, 90, .05) 44%, rgba(0, 0, 0, 0) 72%),
+      radial-gradient(88% 62% at 50% 108%, rgba(120, 76, 44, .30) 0%, rgba(0, 0, 0, 0) 68%),
+      linear-gradient(180deg, #100c09 0%, #0d0a08 52%, #080605 100%);
+  }
+
+  /* 纸屑一样的小光点 */
+  .bg i {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: #ffdcb0;
+    opacity: 0;
+    -webkit-animation: dust 9s ease-in-out infinite;
+    animation: dust 9s ease-in-out infinite;
+  }
+  @-webkit-keyframes dust {
+    0%   { opacity: 0; -webkit-transform: translateY(6px); }
+    18%  { opacity: .5; }
+    70%  { opacity: .28; }
+    100% { opacity: 0; -webkit-transform: translateY(-26px); }
+  }
+  @keyframes dust {
+    0%   { opacity: 0; transform: translateY(6px); }
+    18%  { opacity: .5; }
+    70%  { opacity: .28; }
+    100% { opacity: 0; transform: translateY(-26px); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 390px;
+    box-sizing: border-box;
+    padding: 24px 24px 32px;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(226, 186, 140, .62);
+    text-align: center;
+    text-indent: 5px;
+    margin-bottom: 13px;
+  }
+
+  .title {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-indent: 3px;
+    text-align: center;
+    color: #f0dcbd;
+    text-shadow: 0 0 24px rgba(255, 190, 120, .26);
+    margin-bottom: 9px;
+  }
+
+  .day {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    color: rgba(232, 196, 150, .50);
+    margin-bottom: 26px;
+  }
+
+  /* ---------- 信纸 ---------- */
+  .letter {
+    position: relative;
+    box-sizing: border-box;
+    padding: 34px 26px 32px;
+    border-radius: 3px 16px 3px 16px;
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 37px, rgba(122, 92, 60, .085) 37px, rgba(122, 92, 60, .085) 38px),
+      linear-gradient(158deg, #f6ead2 0%, #eddfc2 46%, #e3d2b0 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 248, 230, .55) inset,
+      0 18px 42px rgba(0, 0, 0, .46),
+      0 0 70px rgba(255, 168, 96, .10);
+    color: #4a3626;
+    min-height: 232px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* 右上角折角 */
+  .letter::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 30px 30px 0;
+    border-color: transparent #d8c6a4 transparent transparent;
+    -webkit-filter: drop-shadow(-1px 1px 1px rgba(120, 90, 60, .26));
+    filter: drop-shadow(-1px 1px 1px rgba(120, 90, 60, .26));
+  }
+
+  /* 纸面的暖光 */
+  .letter::after {
+    content: '';
+    position: absolute;
+    left: -14%; top: -46%;
+    width: 128%; height: 96%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 246, 224, .55) 0%, rgba(255, 240, 210, 0) 66%);
+    pointer-events: none;
+  }
+
+  .lbl {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    letter-spacing: 3.6px;
+    color: rgba(122, 88, 56, .64);
+    text-indent: 3.6px;
+    margin-bottom: 18px;
+  }
+
+  .txt {
+    position: relative;
+    z-index: 2;
+    font-size: 19px;
+    line-height: 1.92;
+    letter-spacing: .6px;
+    color: #46321f;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    word-break: break-word;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+
+  .sig {
+    position: relative;
+    z-index: 2;
+    margin-top: 26px;
+    text-align: right;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: rgba(112, 80, 52, .58);
+  }
+
+  .stamp {
+    position: absolute;
+    z-index: 3;
+    right: 18px;
+    bottom: 44px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(178, 74, 58, .40);
+    color: rgba(178, 74, 58, .52);
+    font-size: 13px;
+    line-height: 33px;
+    text-align: center;
+    -webkit-transform: rotate(-9deg);
+    transform: rotate(-9deg);
+    box-shadow: 0 0 0 3px rgba(178, 74, 58, .06);
+  }
+
+  /* 换信时的动作 */
+  .letter.swap {
+    -webkit-animation: swapIn .42s cubic-bezier(.2, .8, .3, 1) both;
+    animation: swapIn .42s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  @-webkit-keyframes swapIn {
+    0%   { opacity: 0; -webkit-transform: translateY(10px) rotate(-.6deg); }
+    100% { opacity: 1; -webkit-transform: translateY(0) rotate(0); }
+  }
+  @keyframes swapIn {
+    0%   { opacity: 0; transform: translateY(10px) rotate(-.6deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+
+  /* ---------- 翻页 ---------- */
+  .nav {
+    margin-top: 20px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+
+  .nav-btn {
+    width: 46px; height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 186, 140, .20);
+    background: rgba(255, 255, 255, .035);
+    color: rgba(240, 214, 176, .82);
+    font-size: 16px;
+    line-height: 1;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-transition: opacity .28s, background .28s, -webkit-transform .2s;
+    transition: opacity .28s, background .28s, transform .2s;
+  }
+  .nav-btn:active { -webkit-transform: scale(.9); transform: scale(.9); background: rgba(255, 255, 255, .09); }
+  .nav-btn.off { opacity: .17; pointer-events: none; }
+
+  .cnt {
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    color: rgba(226, 190, 144, .48);
+  }
+
+  .foot {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    line-height: 1.9;
+    color: rgba(214, 176, 132, .40);
+  }
+
+  .hint {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(214, 176, 132, .24);
+    -webkit-transition: opacity .8s ease;
+    transition: opacity .8s ease;
+  }
+  .hint.gone { opacity: 0; }
+
+  /* ---------- 音乐开关 ---------- */
+  .sound {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 40px; height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 186, 140, .20);
+    background: rgba(255, 255, 255, .04);
+    color: rgba(240, 214, 176, .80);
+    font-size: 17px; line-height: 1;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sound.paused { color: rgba(240, 214, 176, .30); }
+  .sound.paused::after {
+    content: '';
+    position: absolute;
+    width: 1.5px; height: 23px;
+    background: rgba(226, 186, 140, .55);
+    border-radius: 2px;
+    -webkit-transform: rotate(38deg);
+    transform: rotate(38deg);
+  }
+
+  @media (max-height: 640px) {
+    .wrap { padding: 20px 22px 26px; }
+    .title { font-size: 22px; }
+    .day { margin-bottom: 16px; }
+    .letter { padding: 24px 22px 22px; min-height: 210px; }
+    .txt { font-size: 17px; line-height: 1.8; }
+    .nav { margin-top: 14px; }
+    .foot { margin-top: 14px; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="wrap">
+  <p class="eyebrow">写 给 你 的</p>
+  <h1 class="title">每日一句话</h1>
+  <p class="day" id="dayLabel">第 1 天</p>
+
+  <div class="letter" id="letter">
+    <p class="lbl">今 天 想 说 的 是</p>
+    <p class="txt" id="txt">…</p>
+    <p class="sig" id="sig">第 1 天</p>
+    <div class="stamp">&#9825;</div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prev" type="button" aria-label="前一封">&#8592;</button>
+    <span class="cnt" id="cnt">1 / 1</span>
+    <button class="nav-btn" id="next" type="button" aria-label="后一封">&#8594;</button>
+  </div>
+
+  <p class="foot" id="foot"></p>
+  <p class="hint" id="hint">左 右 翻 看 以 前 的</p>
+</div>
+
+<button class="sound paused" id="sound" type="button" aria-label="背景音乐">&#9834;</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================
+     每天一句话，按日期一封一封打开。
+     想改第几天开始、想换句子，改下面 START 和 LINES 就行。
+     ========================================================== */
+  function qs(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+
+  var START = qs('from') || '2026-12-04';   /* 第一封信的日期（年-月-日），?from=2026-11-01 可覆盖 */
+
+  var LINES = [
+    '第一封信。信箱开了。',
+    '今天想说的很简单：我在。',
+    '你那边几度？我这边冷得想裹两层被子。',
+    '中午吃饭的时候，想起你说过爱吃辣。',
+    '路过一家奶茶店，想起你爱喝热的。',
+    '你不在的时候，我把想说的话都存在这里。',
+    '有些话当面说不出口，就写成字。',
+    '我不太会说话，但想你这件事，我很熟练。',
+    '别熬太晚，明天还要早起。',
+    '你今天有好好吃饭吗？',
+    '没什么大事，就是想跟你说一声。',
+    '我今天有点想你，比昨天多一点。',
+    '要是累了，就当这句话是替你捶捶背。',
+    '我们隔着一千多公里，其实也就一句晚安那么远。',
+    '你笑的时候，我这边也会亮一下。',
+    '今天很平淡，平淡里有点想你。',
+    '出门记得戴围巾，风大。',
+    '我这边下雨了，你那边呢？',
+    '有时候不说话，也不觉得尴尬。',
+    '你要是难过，不用硬撑。',
+    '今天走了一段很长的路，一路上都在想事情。',
+    '想你这件事，不用提醒。',
+    '你最近是不是很累？',
+    '记得喝水。',
+    '我今天遇到一件小事，第一反应是想讲给你听。',
+    '你值得被好好对待，包括被你自己。',
+    '每次打完字又删掉，最后只发了一句「在吗」。',
+    '我在慢慢变好，为了以后能站在你旁边。',
+    '今天也想你，说出来是有点肉麻。',
+    '不知道你现在在做什么。',
+    '你要是看到这里，就笑一下。',
+    '别把自己逼太紧。',
+    '昨晚做了个梦，梦见你。',
+    '越来越觉得，慢慢来也挺好的。',
+    '你那边天黑了吗？',
+    '想把今天的好天气寄给你。',
+    '有时候会想，我们见面那天该说什么。',
+    '到今天，我已经想你很多遍了。',
+    '睡前记得关灯。',
+    '你今天穿得暖不暖？',
+    '我不太会讲漂亮话，这些字都是慢慢攒的。',
+    '想你的时候，我就写一句。',
+    '希望这句话，刚好在你需要的时候到。',
+    '你今天有什么不一样吗？',
+    '我这边月亮很亮。',
+    '别一个人扛着。',
+    '今天也很想你。',
+    '你要是累了，就来这儿坐一会儿。',
+    '我把今天的第一句好话留给你。',
+    '时间过得挺快，想你倒是没变淡。',
+    '你今天笑了吗？',
+    '等我一下，我在往你那边走。',
+    '这些字不值钱，但每一句都是真的。',
+    '我没什么能给你的，只有这点碎碎念。',
+    '你今天也要好好的。',
+    '如果有下辈子，还想遇见你。',
+    '谢谢你，在我这么远的地方还愿意等我。',
+    '第五十八封，还是同一句话：想你。',
+    '今天就到这儿，明天再说。',
+    '六十封了。剩下的，我慢慢写。'
+  ];
+
+  /* ---------- 日期 ---------- */
+  function parseYMD(s) {
+    var a = String(s).split('-');
+    return new Date(parseInt(a[0], 10), parseInt(a[1], 10) - 1, parseInt(a[2], 10));
+  }
+  function todayZero() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function dayNoNow() {
+    var d = Math.round((todayZero().getTime() - parseYMD(START).getTime()) / 86400000) + 1;
+    return d;
+  }
+  function dateOfDay(no) {
+    var t = parseYMD(START).getTime() + (no - 1) * 86400000;
+    var d = new Date(t);
+    return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  }
+
+  /* ---------- 元素 ---------- */
+  var letter = document.getElementById('letter');
+  var txtEl = document.getElementById('txt');
+  var sigEl = document.getElementById('sig');
+  var dayLabel = document.getElementById('dayLabel');
+  var cntEl = document.getElementById('cnt');
+  var footEl = document.getElementById('foot');
+  var hintEl = document.getElementById('hint');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var bgEl = document.getElementById('bg');
+
+  var TOTAL = LINES.length;
+  var today = 0;      /* 今天能翻到第几封（不超过总句数） */
+  var realDay = 1;    /* 真实第几天（可能超过总句数） */
+  var cur = 1;
+
+  /* ---------- 背景小光点 ---------- */
+  (function dust() {
+    var n = window.innerWidth < 400 ? 16 : 22;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i');
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 88 + 4) + '%';
+      s.style.animationDelay = (Math.random() * 9).toFixed(2) + 's';
+      s.style.webkitAnimationDelay = (Math.random() * 9).toFixed(2) + 's';
+      s.style.opacity = '0';
+      bgEl.appendChild(s);
+    }
+  })();
+
+  /* ---------- 渲染 ---------- */
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function render(animate) {
+    var s = LINES[cur - 1];
+    txtEl.textContent = s;
+    txtEl.style.fontSize = Math.max(17, Math.min(22, 286 / (s.length * 1.02))) + 'px';
+
+    /* 如果今天还没写新的一句，日期就按真实的今天显示，不能停在旧的那天 */
+    var shownNo = (cur === today && realDay > TOTAL) ? realDay : cur;
+    sigEl.textContent = '第 ' + shownNo + ' 天 · ' + dateOfDay(shownNo);
+
+    if (realDay < 1) {
+      dayLabel.textContent = '信 箱 还 在 路 上';
+    } else {
+      dayLabel.textContent = '第 ' + realDay + ' 天';
+    }
+
+    if (hintEl) {
+      hintEl.textContent = today > 1 ? '左 右 翻 看 以 前 的' : '明 天 还 会 有 一 封';
+      if (today > 1) hintEl.classList.remove('gone');
+    }
+
+    cntEl.textContent = TOTAL > 1 ? (cur + ' / ' + TOTAL) : '第 1 封';
+
+    if (realDay > TOTAL) {
+      footEl.innerHTML = '今天就到这儿<br>明天再说给你听';
+    } else {
+      var left = Math.max(0, TOTAL - realDay);
+      footEl.innerHTML = left > 0
+        ? ('已经寄出 ' + realDay + ' 封 · 还有 ' + left + ' 封在路上')
+        : ('今天这封，是第 ' + realDay + ' 封');
+    }
+
+    prevBtn.className = 'nav-btn' + (cur <= 1 ? ' off' : '');
+    nextBtn.className = 'nav-btn' + (cur >= today ? ' off' : '');
+
+    if (animate) {
+      letter.classList.remove('swap');
+      void letter.offsetWidth;      /* 强制重排，让动画能重放 */
+      letter.classList.add('swap');
+    }
+  }
+
+  function go(no) {
+    var t = Math.max(1, Math.min(today, TOTAL, no));
+    if (t === cur) return;
+    cur = t;
+    render(true);
+    if (hintEl && !hintEl.classList.contains('gone')) hintEl.classList.add('gone');
+  }
+
+  function refreshToday() {
+    realDay = dayNoNow();
+    today = Math.max(1, Math.min(realDay, TOTAL));
+    if (cur > today) cur = today;
+    if (cur < 1) cur = 1;
+    render(false);
+  }
+
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+
+  /* 手机上左右滑动也能翻 */
+  var sx = 0, sy = 0, tracking = false;
+  document.addEventListener('touchstart', function (e) {
+    var t = e.touches && e.touches[0];
+    if (!t) return;
+    sx = t.clientX; sy = t.clientY; tracking = true;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - sx;
+    var dy = t.clientY - sy;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      go(dx > 0 ? cur - 1 : cur + 1);
+    }
+  }, { passive: true });
+
+  /* ==========================================================
+     背景音乐：一段很轻的钢琴
+     全部用 Web Audio 实时合成，不加载任何 mp3。
+     ========================================================== */
+  var ac = null, bus = null, barIdx = 0, barT = 0;
+  var musicWant = true;
+  var musicOn = false;
+  var BEAT = 1.15;   /* 一拍多少秒，1.15 约等于 52 BPM */
+
+  /* 和弦：C - Am - F - G，温柔的大调 */
+  var CHORD = [
+    ['C3', 'G3', 'C4', 'E4'],
+    ['A2', 'E3', 'A3', 'C4'],
+    ['F2', 'C3', 'F3', 'A3'],
+    ['G2', 'D3', 'G3', 'B3']
+  ];
+
+  var STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  function hz(name) {
+    var m = /^([A-G])(#?)(\d)$/.exec(name);
+    if (!m) return 440;
+    var n = STEP[m[1]] + (m[2] ? 1 : 0) + (parseInt(m[3], 10) + 1) * 12;
+    return 440 * Math.pow(2, (n - 69) / 12);
+  }
+
+  /* 钢琴感的单音：基频两路轻微失谐 + 几个泛音 */
+  function note(f, when, dur, vol) {
+    if (!ac || !bus) return;
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(vol, when + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(0.9, dur));
+    g.connect(bus);
+
+    var parts = [[1, 0.52, 0], [1, 0.30, 5], [2, 0.19, 0], [3, 0.07, -3], [4.02, 0.028, 0]];
+    for (var i = 0; i < parts.length; i++) {
+      (function (i) {
+        var o = ac.createOscillator();
+        o.type = i === 0 ? 'triangle' : 'sine';
+        o.frequency.value = f * parts[i][0];
+        if (o.detune) o.detune.value = parts[i][2];
+        var w = ac.createGain();
+        w.gain.value = parts[i][1];
+        o.connect(w);
+        w.connect(g);
+        o.start(when);
+        o.stop(when + dur + 0.4);
+      })(i);
+    }
+  }
+
+  function makeVerb(ctx, dur) {
+    var n = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < n; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+      }
+    }
+    var cv = ctx.createConvolver();
+    cv.buffer = buf;
+    return cv;
+  }
+
+  function setupAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { ac = new AC(); } catch (e) { ac = null; return; }
+
+    bus = ac.createGain();
+    bus.gain.value = 0.0001;
+
+    var dry = ac.createGain();
+    dry.gain.value = 0.70;
+    var wet = ac.createGain();
+    wet.gain.value = 0.34;
+    var verb = makeVerb(ac, 2.0);
+
+    bus.connect(dry);
+    dry.connect(ac.destination);
+    bus.connect(verb);
+    verb.connect(wet);
+    wet.connect(ac.destination);
+
+    ac.addEventListener('statechange', function () {
+      if (ac.state === 'running' && musicWant && !musicOn) unlockMusic();
+    });
+  }
+
+  function playBar(bar, t0) {
+    var ch = CHORD[bar % 4];
+    note(hz(ch[0]), t0, 4.4, 0.155);                 /* 低音铺底 */
+    note(hz(ch[2]), t0 + 0.02, 3.4, 0.085);          /* 三音 */
+    note(hz(ch[3]), t0 + 2 * BEAT, 3.0, 0.072);      /* 五音 */
+    note(hz(ch[1]), t0 + 3 * BEAT, 2.0, 0.058);      /* 高八度根音 */
+
+    if (bar === 2) note(hz('G4'), t0 + 1.5 * BEAT, 3.2, 0.062);
+    if (bar === 5) note(hz('E4'), t0 + BEAT, 3.4, 0.062);
+    if (bar === 7) note(hz('C5'), t0 + 2 * BEAT, 3.6, 0.055);
+  }
+
+  function mtTick() {
+    if (!ac || !musicOn) return;
+    var now = ac.currentTime;
+    if (barT < now - 0.6) barT = now + 0.1;
+    while (barT < now + 1.4) {
+      playBar(barIdx, barT);
+      barIdx = (barIdx + 1) % 8;
+      barT += 4 * BEAT;
+    }
+  }
+  setInterval(mtTick, 45);
+
+  var soundBtn = document.getElementById('sound');
+
+  function syncBtn() {
+    if (!soundBtn) return;
+    soundBtn.className = musicOn ? 'sound' : 'sound paused';
+  }
+
+  function unlockMusic() {
+    try {
+      if (!ac) setupAudio();
+      if (!ac) return;
+      if (!musicWant || musicOn) return;
+      if (ac.state === 'suspended') { ac.resume(); return; }
+
+      musicOn = true;
+      barIdx = 0;
+      barT = ac.currentTime + 0.12;
+      var g = bus.gain;
+      g.cancelScheduledValues(ac.currentTime);
+      g.setValueAtTime(0.0001, ac.currentTime);
+      g.linearRampToValueAtTime(0.48, ac.currentTime + 2.6);
+      syncBtn();
+    } catch (e) {}
+  }
+
+  function stopMusic() {
+    if (!ac) return;
+    musicOn = false;
+    try {
+      var g = bus.gain;
+      g.cancelScheduledValues(ac.currentTime);
+      g.setValueAtTime(Math.max(0.0001, g.value), ac.currentTime);
+      g.linearRampToValueAtTime(0.0001, ac.currentTime + 0.9);
+    } catch (e) {}
+    syncBtn();
+  }
+
+  if (soundBtn) {
+    var toggleSound = function (e) {
+      if (e) e.stopPropagation();
+      if (musicOn) { musicWant = false; stopMusic(); }
+      else { musicWant = true; unlockMusic(); }
+    };
+    soundBtn.addEventListener('click', toggleSound);
+    soundBtn.addEventListener('touchstart', function (e) {
+      e.stopPropagation();
+      e.preventDefault();
+      toggleSound();
+    }, { passive: false });
+  }
+
+  /* 打开就试着放；被拦了就在第一次碰屏幕时接上 */
+  setTimeout(function () { unlockMusic(); }, 140);
+  document.addEventListener('touchstart', function () { unlockMusic(); }, { passive: true });
+  document.addEventListener('click', function () { unlockMusic(); });
+
+  /* ---------- 启动 ---------- */
+  refreshToday();
+  cur = today;
+  render(false);
+
+  /* 跨过零点自动长一天 */
+  setInterval(refreshToday, 60000);
+
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
