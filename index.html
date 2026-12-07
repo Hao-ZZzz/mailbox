@@ -384,7 +384,7 @@
     '今天想说的很简单 我会一直在你身边呢',
     '有时候怕自己太笨 太不会说话 让你觉得没意思',
     '你那边几度呢 我这边又要开始降温啦',
-    '',
+    '今天路上看到一只猫，停下来看了很久。',
     '你不在的时候，我把想说的话都存在这里。',
     '有些话当面说不出口，就写成字。',
     '我不太会说话，但想你这件事，我很熟练。',
@@ -745,6 +745,33 @@
   setTimeout(function () { unlockMusic(); }, 140);
   document.addEventListener('touchstart', function () { unlockMusic(); }, { passive: true });
   document.addEventListener('click', function () { unlockMusic(); });
+
+  /* ---------- 静默阅读回执 ----------
+     只有链接里带 ?for=xxx 时才上报一次，页面上一字不显示，她看不出来。
+     发给她：……/index.html?for=jj        （?from= 和 ?for= 可以同时用 & 连接）
+     查次数：https://abacus.jasoncameron.dev/get/hao_xinxiang/jj
+     换人只改 ?for= 后面的值，计数各算各的。
+     ------------------------------------ */
+  (function () {
+    var who = qs('for');
+    if (!who) {
+      /* 线上（http/https）不带参数时默认算给她；本地 file:// 打开不上报 */
+      who = /^https?:$/.test(location.protocol) ? 'jj' : '';
+    }
+    if (!who) return;
+    var tag = String(who).replace(/[\/?#&]/g, '').trim().slice(0, 24);
+    if (!tag) return;
+    var url = 'https://abacus.jasoncameron.dev/hit/hao_xinxiang/' + encodeURIComponent(tag) + '?t=' + Date.now();
+    var fired = false;
+    function report() {
+      if (fired) return;
+      fired = true;
+      try { var img = new Image(); img.src = url; } catch (e) {}
+    }
+    setTimeout(report, 600);
+    document.addEventListener('touchstart', report, { passive: true, once: true });
+    document.addEventListener('click', report, { once: true });
+  })();
 
   /* ---------- 启动 ---------- */
   refreshToday();
