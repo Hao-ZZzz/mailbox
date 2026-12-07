@@ -747,20 +747,22 @@
   document.addEventListener('click', function () { unlockMusic(); });
 
   /* ---------- 静默阅读回执 ----------
-     只有链接里带 ?for=xxx 时才上报一次，页面上一字不显示，她看不出来。
-     发给她：……/index.html?for=jj        （?from= 和 ?for= 可以同时用 & 连接）
-     查次数：https://abacus.jasoncameron.dev/get/hao_xinxiang/jj
-     换人只改 ?for= 后面的值，计数各算各的。
+     页面上一字不显示，她看不出来。
+     她：直接打开线上原链接（不带参数，默认算 jiejie）
+     你：打开时加 ?for=me，自己的次数单独算
+     ?for 的值至少 3 个字符（服务限制），?from= 和 ?for= 用 & 连接
+     查次数：https://abacus.jasoncameron.dev/get/hao_xinxiang/jiejie
      ------------------------------------ */
   (function () {
     var who = qs('for');
     if (!who) {
       /* 线上（http/https）不带参数时默认算给她；本地 file:// 打开不上报 */
-      who = /^https?:$/.test(location.protocol) ? 'jj' : '';
+      who = /^https?:$/.test(location.protocol) ? 'jiejie' : '';
     }
     if (!who) return;
     var tag = String(who).replace(/[\/?#&]/g, '').trim().slice(0, 24);
     if (!tag) return;
+    while (tag.length < 3) { tag += '_'; }   /* 服务要求 key 至少 3 个字符 */
     var url = 'https://abacus.jasoncameron.dev/hit/hao_xinxiang/' + encodeURIComponent(tag) + '?t=' + Date.now();
     var fired = false;
     function report() {
