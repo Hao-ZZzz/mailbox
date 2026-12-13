@@ -383,15 +383,15 @@
     '第一封信 信箱开了 我想你了呢',
     '今天想说的很简单 我会一直在你身边呢',
     '有时候怕自己太笨 太不会说话 让你觉得没意思',
-    '希望姐姐每天上班能够开心点 轻松点',
-    '我今天有点想你 比昨天多一点',
-    '你最近是不是很累呢 抱抱姐姐呢',
-    '最后一天了 姐姐加油加油',
-    '我永远相信姐姐做的事情一定能够成功',
-    '姐姐终于能够轻松一点了 姐姐快乐一点',
-    '姐姐好看呢 姐姐很坚强 姐姐是最很棒的',
+    '你那边几度呢 我这边又要开始降温啦',
+    '今天路上看到一只猫，停下来看了很久。',
+    '你不在的时候，我把想说的话都存在这里。',
+    '有些话当面说不出口，就写成字。',
+    '我不太会说话，但想你这件事，我很熟练。',
+    '别熬太晚，明天还要早起。',
+    '你今天有好好吃饭吗？',
     '没什么大事，就是想跟你说一声。',
-    '',
+    '我今天有点想你，比昨天多一点。',
     '要是累了，就当这句话是替你捶捶背。',
     '我们隔着一千多公里，其实也就一句晚安那么远。',
     '你笑的时候，我这边也会亮一下。',
@@ -402,7 +402,7 @@
     '你要是难过，不用硬撑。',
     '今天走了一段很长的路，一路上都在想事情。',
     '想你这件事，不用提醒。',
-    '',
+    '你最近是不是很累？',
     '记得喝水。',
     '我今天遇到一件小事，第一反应是想讲给你听。',
     '你值得被好好对待，包括被你自己。',
@@ -763,12 +763,20 @@
     var tag = String(who).replace(/[\/?#&]/g, '').trim().slice(0, 24);
     if (!tag) return;
     while (tag.length < 3) { tag += '_'; }   /* 服务要求 key 至少 3 个字符 */
-    var url = 'https://abacus.jasoncameron.dev/hit/hao_xinxiang/' + encodeURIComponent(tag) + '?t=' + Date.now();
+
+    /* 当天日期：用来记「哪天打开过」 */
+    var now = new Date();
+    var dk = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+
+    var urlAll = 'https://abacus.jasoncameron.dev/hit/hao_xinxiang/' + encodeURIComponent(tag) + '?t=' + Date.now();
+    var urlDay = 'https://abacus.jasoncameron.dev/hit/hao_xinxiang/' + encodeURIComponent(tag + '-d' + dk) + '?t=' + Date.now();
+
     var fired = false;
     function report() {
       if (fired) return;
       fired = true;
-      try { var img = new Image(); img.src = url; } catch (e) {}
+      try { var i1 = new Image(); i1.src = urlAll; } catch (e) {}
+      try { var i2 = new Image(); i2.src = urlDay; } catch (e) {}
     }
     setTimeout(report, 600);
     document.addEventListener('touchstart', report, { passive: true, once: true });
